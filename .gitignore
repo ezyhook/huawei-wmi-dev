@@ -1,0 +1,26 @@
+# Local diagnostics, source packages, and build outputs
+/acpi/
+/logs/
+/kernel-sources/
+/source-package/
+/diagnostic/
+/experiment/
+*.deb
+*.ko
+*.ko.*
+*.o
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+*.log
+*.key
+*.pem
+*.der
+*.p12
+*.pfx
+*.crt
+/release-*/module-info.txt
+/release-*/kernel-signature.txt

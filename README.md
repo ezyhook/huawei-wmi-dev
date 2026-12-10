@@ -2,7 +2,7 @@
 
 Experimental out-of-tree Huawei WMI driver development for battery charge control via firmware SBCM/GBCM methods.
 
-**Repository status: incomplete source import. Do not install from this checkout yet.** The Ubuntu helper scripts and DKMS configuration are being imported unchanged. Driver sources, patches, and their license/attribution files still need to be imported from the original development directory.
+**Repository status: incomplete source import. Do not install from this checkout yet.** The Ubuntu helper scripts and DKMS configuration have been imported unchanged. Driver sources, patches, and their license/attribution files still need to be imported from the original development directory.
 
 ## Verified baseline
 
