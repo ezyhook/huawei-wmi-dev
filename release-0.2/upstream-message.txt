@@ -1,0 +1,38 @@
+Newer Huawei firmware implements \GBCM/\SBCM ("battery charge mode",
+HWMI functions 0x1603 and 0x1503) next to \GBTT/\SBTT. Besides a pair
+of thresholds, they hold a charge mode and a parameter byte of unknown
+meaning.
+
+On the HUAWEI MateBook 16 (CREM-WXX9, BIOS 2.32), the charge mode
+decides whether the EC uses the thresholds returned by \GBTT. With the
+charger connected and the battery above the end threshold, the battery
+discharged in charge modes 1, 2 and 3, but charged in modes 0 and 4.
+
+The driver disables the limit by writing 0/100 through \SBTT, which
+stores it as 0/0. On this machine that switches the EC to charge mode 4
+("smart charge" in Huawei's PC Manager), after which \GBTT reports
+40/70 and so does the driver. In this mode, with the charger connected,
+the battery charged from 75% to 87% in 20 minutes and was still
+charging (at 81% it had not started charging).
+
+A later \SBTT write does not necessarily leave charge mode 4. 40/70
+switched the EC back to charge mode 1, but with 75/80, a pair UPower
+writes on this machine, the EC stayed in charge mode 4 and the battery
+kept charging at 88% while the driver reported 75/80. So once GNOME's
+"Preserve Battery Health" setting has been turned off, turning it back
+on can leave the battery charging past the limit.
+
+When the firmware provides \GBCM and \SBCM, write the thresholds
+through \SBCM in charge mode 1, keeping the parameter byte reported by
+the firmware, and write 0/100 as 0/0. Thresholds set through \SBCM are
+also reported by \GBTT, so keep reading them from there, but report
+0/100 while the EC is in a charge mode other than 1 to 3, which may
+have been set by another OS or an older kernel. Report an end threshold
+of 0 as 100.
+
+The new interface is only used if both methods exist and \GBCM returns
+a zero status, so other firmware keeps using \GBTT/\SBTT unchanged.
+
+Link: https://github.com/aymanbagabas/Huawei-WMI/issues/55
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
